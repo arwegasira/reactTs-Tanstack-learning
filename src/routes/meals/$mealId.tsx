@@ -37,7 +37,6 @@ export const Route = createFileRoute('/meals/$mealId')({
 
 function RouteComponent() {
   const { mealId } = Route.useParams()
-  const { meals } = Route.useLoaderData()
 
   return (
     <article>

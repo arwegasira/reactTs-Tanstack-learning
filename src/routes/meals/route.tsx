@@ -14,7 +14,7 @@ function RootNotFoundComponent() {
 }
 const mealQuery = (s: string) => {
   return {
-    queryKey: ['meals', s ? s : ''],
+    queryKey: ['meals', s],
     queryFn: async () => await customFetchMeals.get(`/search.php?s=${s}`),
   }
 }

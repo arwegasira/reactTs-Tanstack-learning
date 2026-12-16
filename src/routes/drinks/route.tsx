@@ -26,18 +26,12 @@ const buildAPiParams = (params: DrinkSearchParams) => {
   return apiParams.toString()
 }
 const drinkQuery = (params: DrinkSearchParams) => {
-  const { name, alcoholic, page, glass_type } = params
+  // The normalized query string is both the cache key and the request params,
+  // so the key always matches exactly what is fetched.
+  const apiParams = buildAPiParams(params)
   return {
-    queryKey: [
-      'drinks',
-      name ? name : '',
-      alcoholic !== undefined ? alcoholic.toString() : '',
-      page ? page.toString() : '1',
-      glass_type ? glass_type.toString() : '',
-    ],
-
-    queryFn: async () =>
-      await customFetchDrinks.get(`/cocktails?${buildAPiParams(params)}`),
+    queryKey: ['drinks', apiParams],
+    queryFn: async () => await customFetchDrinks.get(`/cocktails?${apiParams}`),
   }
 }
 export const Route = createFileRoute('/drinks')({
