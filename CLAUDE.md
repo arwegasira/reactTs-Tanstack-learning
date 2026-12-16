@@ -33,7 +33,7 @@ Use `createFileRoute('...')` for all new route files. Access params via `Route.u
 
 ### Data Fetching
 
-`src/utils.tsx` exports two pre-configured Axios instances:
+`src/utils.ts` exports two pre-configured Axios instances:
 - `customFetch` — TheMealDB (`https://www.themealdb.com/api/json/v1/1`)
 - `customFetchDrinks` — boozeapi (`https://boozeapi.com/api/v1/cocktails`)
 
