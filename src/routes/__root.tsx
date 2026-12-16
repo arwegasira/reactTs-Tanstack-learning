@@ -8,6 +8,7 @@ import {
 } from '@tanstack/react-router'
 import { QueryClient } from '@tanstack/react-query'
 import { AxiosError } from 'axios'
+import { Navbar } from '@/components/Navbar'
 
 type RootRouteContext = {
   queryClient: QueryClient
@@ -38,10 +39,12 @@ function getStatusMessage(status: number): string {
 }
 
 function RootErrorComponent({ error, reset }: ErrorComponentProps) {
+  // The root error component replaces RootComponent, so it renders the
+  // layout itself to keep the navigation available.
   if (error instanceof AxiosError) {
     const status = error.response?.status
     return (
-      <div>
+      <RootLayout>
         <h2>{status ? `Error ${status}` : 'Network Error'}</h2>
         <p>
           {status
@@ -49,16 +52,16 @@ function RootErrorComponent({ error, reset }: ErrorComponentProps) {
             : 'A network error occurred. Please check your connection.'}
         </p>
         <button onClick={reset}>Try Again</button>
-      </div>
+      </RootLayout>
     )
   }
 
   return (
-    <div>
+    <RootLayout>
       <h2>Something went wrong!</h2>
       <p>{error.message}</p>
       <button onClick={reset}>Try Again</button>
-    </div>
+    </RootLayout>
   )
 }
 
@@ -72,13 +75,14 @@ function RootComponent() {
   const isLoading = useRouterState({
     select: (state) => state.status === 'pending',
   })
-  if (isLoading) {
-    return <div>Loading...</div>
-  }
+  return <RootLayout>{isLoading ? <div>Loading...</div> : <Outlet />}</RootLayout>
+}
+
+function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <React.Fragment>
-      <div>Hello "__root"!</div>
-      <Outlet />
+      <Navbar />
+      <main className='mx-auto max-w-5xl px-4 py-6'>{children}</main>
     </React.Fragment>
   )
 }
