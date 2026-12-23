@@ -1,4 +1,5 @@
 import { Link, linkOptions } from '@tanstack/react-router'
+import { ThemeToggle } from '@/components/ThemeToggle'
 
 const navItems = linkOptions([
   { to: '/meals', label: 'Meals' },
@@ -27,6 +28,7 @@ export function Navbar() {
             </li>
           ))}
         </ul>
+        <ThemeToggle />
       </nav>
     </header>
   )
