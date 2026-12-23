@@ -15,7 +15,8 @@ function RootNotFoundComponent() {
 const mealQuery = (s: string) => {
   return {
     queryKey: ['meals', s],
-    queryFn: async () => await customFetchMeals.get(`/search.php?s=${s}`),
+    queryFn: async () =>
+      await customFetchMeals.get('/search.php', { params: { s } }),
   }
 }
 export const Route = createFileRoute('/meals')({
